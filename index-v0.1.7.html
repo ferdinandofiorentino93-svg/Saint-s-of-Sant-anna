@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172536">
+  <meta name="description" content="Saints of Sant'Anna — gioco di carte calcistico">
+  <title>Saints of Sant’Anna · Build 0.1.7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles-v0.1.7.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="index-v0.1.7.html" aria-label="Saints of Sant'Anna home">
+        <span class="brand-seal">S</span>
+        <span class="brand-name">SAINTS <small>OF SANT’ANNA</small></span>
+      </a>
+      <div class="side-label">IL CLUB</div>
+      <nav class="side-nav" aria-label="Navigazione principale">
+        <button class="nav-link active" data-panel="home"><span>⌂</span> Panoramica</button>
+        <button class="nav-link" data-panel="collection"><span>▤</span> Collezione</button>
+        <a class="nav-link" href="regolamento-v0.1.7.html"><span>☷</span> Regolamento</a>
+        <button class="nav-link" data-panel="multiplayer"><span>♧</span> Multiplayer</button>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="status-dot"></span>
+        <span>PROTOTIPO LOCALE</span>
+        <small>Versione 0.1.7</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-kicker">IL CALCIO DIVENTA LEGGENDA</div>
+        <div class="topbar-right"><span class="topbar-season">EDIZIONE DIGITALE · 01</span><span class="profile-mark">SA</span></div>
+      </header>
+
+      <section class="panel active" id="panel-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">BENVENUTO AL SANT’ANNA</div>
+            <h1>La gloria si<br><em>conquista</em> sul campo.</h1>
+            <p>Costruisci la tua squadra, dosa le energie e trasforma ogni turno in una leggenda.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" data-start="cpu">Gioca una partita <span>↗</span></button>
+              <a class="button button-light" href="regolamento-v0.1.7.html">Leggi il regolamento</a>
+            </div>
+          </div>
+          <div class="hero-mark" aria-hidden="true">
+            <div class="halo"></div><div class="crest">✦<small>SANT’ANNA</small><b>XI</b></div>
+            <span class="hero-caption">UNA LEGGENDA SI SCRIVE INSIEME</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><div class="eyebrow">SCEGLI LA MODALITÀ</div><h2>Scendi in campo</h2></div>
+          <span class="muted-note">Tre modi per giocare</span>
+        </div>
+        <div class="mode-grid">
+          <article class="mode-card">
+            <div class="mode-number">01</div><div class="mode-icon">◎</div>
+            <h3>Allenamento</h3>
+            <p>Prova formazione, sostituzioni e Showdown contro un allenatore che non conclude l’azione.</p>
+            <button class="text-button" data-start="training">Inizia ad allenarti <span>→</span></button>
+            <span class="mode-tag">PARTITA DI PROVA</span>
+          </article>
+          <article class="mode-card mode-card-featured">
+            <div class="mode-number">02</div><div class="mode-icon">⚽</div>
+            <h3>Contro il computer</h3>
+            <p>Gioca una partita di nove turni contro una CPU essenziale che esegue le azioni base.</p>
+            <button class="text-button" data-start="cpu">Sfida il computer <span>→</span></button>
+            <span class="mode-tag">SINGLE PLAYER</span>
+          </article>
+          <article class="mode-card">
+            <div class="mode-number">03</div><div class="mode-icon">♧</div>
+            <h3>Multiplayer</h3>
+            <p>Crea una stanza privata o unisciti a un avversario. Richiede la configurazione di Supabase.</p>
+            <button class="text-button" data-panel="multiplayer">Apri le partite online <span>→</span></button>
+            <span class="mode-tag">ONLINE · DA CONFIGURARE</span>
+          </article>
+        </div>
+
+        <div class="lower-grid">
+          <div class="info-panel">
+            <div class="eyebrow">IL SISTEMA DI GIOCO</div><h3>Una partita. Nove turni.</h3>
+            <p>Ogni squadra schiera quattro ruoli. La Fatica cambia il ritmo della partita: saper sostituire al momento giusto è parte della strategia.</p>
+            <a href="regolamento-v0.1.7.html" class="inline-link">Consulta le regole essenziali →</a>
+          </div>
+          <div class="archive-panel">
+            <div class="eyebrow">ARCHIVIO CARTE</div>
+            <div class="archive-stats">
+              <div><strong id="count-players">20</strong><span>giocatori</span></div>
+              <div><strong id="count-tactics">20</strong><span>tattiche</span></div>
+              <div><strong id="count-events">10</strong><span>eventi</span></div>
+            </div>
+            <button class="inline-link" data-panel="collection">Apri la collezione →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-collection">
+        <div class="page-heading"><div><div class="eyebrow">ARCHIVIO DEL CLUB</div><h1>La collezione</h1><p>Il catalogo principale è trascritto dal PDF riepilogativo. Le varianti storiche restano consultabili a parte.</p></div><div class="count-pill">50 CARTE PRINCIPALI</div></div>
+        <div class="collection-toolbar">
+          <input id="card-search" type="search" placeholder="Cerca una carta…" aria-label="Cerca una carta">
+          <select id="card-filter" aria-label="Filtra per categoria"><option value="all">Tutte le categorie</option><option value="player">Giocatori</option><option value="tactic">Tattiche</option><option value="event">Eventi</option></select>
+          <select id="rarity-filter" aria-label="Filtra per versione"><option value="all">Tutte le versioni</option><option value="Comune">Comune</option><option value="Leggendaria">Leggendaria</option></select>
+        </div>
+        <div id="collection-grid" class="collection-grid"></div>
+        <div class="archive-note"><strong>Nota archivio.</strong> Le otto versioni del documento <em>Archivio delle carte</em> sono conservate nello snapshot storico e non sostituiscono automaticamente il catalogo principale. <a href="ARCHIVIO_E_DISCREPANZE-v0.1.7.md">Leggi le discrepanze</a>.</div>
+      </section>
+
+      <section class="panel" id="panel-formation">
+        <div class="page-heading"><div><div class="eyebrow">FASE 01 · FORMAZIONE</div><h1>Schiera i titolari</h1><p>Scegli una carta Comune per ciascun ruolo. La selezione verrà schierata direttamente sul campo.</p></div><div class="count-pill">4 TITOLARI</div></div>
+        <div class="lineup-picker">
+          <label><span>01 · PORTIERE</span><select id="lineup-goalkeeper"></select><small>Valore principale: Parata</small></label>
+          <label><span>02 · DIFENSORE</span><select id="lineup-defender"></select><small>Valore principale: Difesa</small></label>
+          <label><span>03 · CENTROCAMPISTA</span><select id="lineup-midfielder"></select><small>Valori di supporto: Attacco e Tecnica</small></label>
+          <label><span>04 · ATTACCANTE</span><select id="lineup-attacker"></select><small>Valori principali: Attacco e Tecnica</small></label>
+        </div>
+        <div class="lineup-summary" id="lineup-summary">Scegli i quattro titolari per continuare.</div>
+        <div class="button-row"><button class="button button-light" data-panel="home">← Indietro</button><button class="button button-primary" id="confirm-lineup">Conferma formazione e inizia →</button></div>
+      </section>
+
+      <section class="panel" id="panel-match">
+        <div class="match-topline">
+          <div><div class="eyebrow" id="match-mode-label">PARTITA LOCALE</div><h1 id="match-title">La partita</h1><p class="muted-note" id="turn-status">Preparazione della partita</p></div>
+          <div class="turn-chip" id="turn-chip">TURNO 1 / 9</div>
+        </div>
+        <section class="scoreboard compact-score" aria-label="Punteggio">
+          <div class="score-team"><span class="team-caption">LA TUA SQUADRA</span><strong id="human-score">0</strong><small id="human-name">La tua squadra</small></div>
+          <div class="score-divider">VS</div>
+          <div class="score-team"><span class="team-caption">AVVERSARIO</span><strong id="cpu-score">0</strong><small id="cpu-name">Computer</small></div>
+        </section>
+        <div id="match-event" class="event-strip" hidden></div>
+        <div class="play-timeline" aria-label="Fasi del turno">
+          <div class="phase-step" id="phase-prepare"><b>1</b><span>Azioni e abilità</span></div>
+          <div class="phase-step" id="phase-showdown"><b>2</b><span>Showdown</span></div>
+          <div class="phase-step" id="phase-shot"><b>3</b><span>Tiro in porta</span></div>
+        </div>
+        <section class="live-values" aria-label="Valori correnti del confronto">
+          <div class="live-context"><span class="eyebrow">CONFRONTO DEL TURNO</span><strong id="active-context-title">Attacco contro Difesa</strong><small id="active-context-help">I valori si aggiornano quando attivi carte o abilità.</small></div>
+          <div class="live-stat attack-live"><small>VALORE ATTACCO</small><b id="context-attack">—</b><span id="context-attack-team">—</span></div>
+          <div class="live-versus">VS</div>
+          <div class="live-stat defense-live"><small>VALORE DIFESA</small><b id="context-defense">—</b><span id="context-defense-team">—</span></div>
+        </section>
+
+        <div class="board-scroll-hint">Scorri orizzontalmente per vedere tutta la plancia sul telefono →</div>
+        <div class="board-scroll">
+          <div class="match-board-horizontal">
+            <aside class="side-rail bench-rail">
+              <section class="zone-card"><div class="zone-title"><span>LA TUA PANCHINA</span><b id="human-bench-count">0 / 5</b></div><div class="zone-note">Recupera 1 Fatica a ogni mantenimento</div><div id="human-bench" class="zone-list"></div></section>
+              <section class="zone-card opponent-zone"><div class="zone-title"><span>PANCHINA AVVERSARIA</span><b id="cpu-bench-count">0 / 5</b></div><div class="zone-note">Giocatori di riserva</div><div id="cpu-bench" class="zone-list"></div></section>
+            </aside>
+
+            <section class="pitch-frame">
+              <div class="pitch-heading"><div><span class="eyebrow">IL CAMPO</span><h2>Le due squadre</h2></div><div class="pitch-legend"><span><i class="legend-dot human-dot"></i> Sant’Anna</span><span><i class="legend-dot cpu-dot"></i> Avversario</span></div></div>
+              <div class="horizontal-pitch">
+                <section class="pitch-team human-pitch-team"><div class="pitch-team-head"><div><span class="team-tag">TU</span><b id="pitch-human-name">La tua squadra</b></div><span class="team-total-label" id="human-subs">3 sostituzioni</span></div><div id="human-field" class="pitch-player-grid"></div></section>
+                <div class="pitch-centre-line"><span>SA</span></div>
+                <section class="pitch-team cpu-pitch-team"><div class="pitch-team-head"><div><span class="team-tag cpu-tag">CPU</span><b id="pitch-cpu-name">Computer</b></div><span class="team-total-label" id="cpu-subs">—</span></div><div id="cpu-field" class="pitch-player-grid"></div></section>
+              </div>
+            </section>
+
+            <aside class="side-rail break-rail">
+              <section class="zone-card break-zone"><div class="zone-title"><span>TUA BREAK TIME</span><b id="human-break-count">0</b></div><div class="zone-note">3 turni completi fuori dal campo</div><div id="human-breaktime" class="zone-list"></div></section>
+              <section class="zone-card break-zone opponent-zone"><div class="zone-title"><span>BREAK TIME AVVERSARIO</span><b id="cpu-break-count">0</b></div><div class="zone-note">In attesa del rientro</div><div id="cpu-breaktime" class="zone-list"></div></section>
+            </aside>
+          </div>
+        </div>
+
+        <section class="action-panel streamlined-actions">
+          <div class="action-head"><div><div class="eyebrow">FASE OPERATIVA</div><h2>Le tue mosse</h2><p class="muted-note">Apri una carta per vedere effetto, momento d’uso, costo e valore coinvolto prima di confermare.</p></div><span class="small-note" id="action-window-label">Prima dello Showdown</span></div>
+          <div class="action-buttons">
+            <button class="button button-primary" id="btn-showdown">Esamina e conferma Showdown →</button>
+            <label class="shot-picker">Tiratore <select id="shot-player"></select></label>
+            <button class="button button-dark" id="btn-shot" disabled>Esamina e conferma tiro →</button>
+            <button class="button button-light" id="btn-end-turn">Termina turno</button>
+          </div>
+          <div class="hand-header"><h3>La tua mano</h3><span id="hand-count">5 carte</span></div>
+          <div id="hand-cards" class="hand-grid"></div>
+        </section>
+        <section id="showdown-result" class="resolution-panel showdown-resolution" hidden aria-live="polite"></section>
+        <section id="shot-result" class="resolution-panel shot-resolution" hidden aria-live="polite"></section>
+        <section class="log-panel compact-log"><div class="log-title"><h3>Cronaca</h3><span>ULTIMI EVENTI</span></div><div id="match-log" class="match-log"></div></section>
+        <div id="match-result" class="match-result" hidden></div>
+        <div class="match-footer"><button class="text-button" data-panel="home">← Torna alla panoramica</button><span>Build 0.1.7 · interfaccia orizzontale</span></div>
+      </section>
+
+      <section class="panel" id="panel-multiplayer">
+        <div class="page-heading"><div><div class="eyebrow">SFIDE ONLINE</div><h1>Multiplayer</h1><p>Partite private in tempo reale, con lo stato di gioco gestito dal server.</p></div><div class="count-pill count-pill-muted">SUPABASE</div></div>
+        <div class="online-status" id="online-status"><span class="status-dot status-dot-muted"></span><div><strong>Connessione non configurata</strong><p>Inserisci URL e chiave pubblica del tuo progetto Supabase per abilitare accesso, stanze e sincronizzazione.</p></div></div>
+        <div class="online-grid">
+          <article class="online-card"><div class="eyebrow">ACCOUNT</div><h2>Accedi o registrati</h2><label>Email<input id="online-email" type="email" placeholder="nome@email.it" autocomplete="email"></label><label>Password<input id="online-password" type="password" placeholder="Almeno 8 caratteri" autocomplete="current-password"></label><div class="button-row"><button class="button button-primary" id="online-login">Accedi</button><button class="button button-light" id="online-signup">Registrati</button></div><button class="text-button small-link" id="online-logout">Esci dall’account</button></article>
+          <article class="online-card"><div class="eyebrow">STANZE PRIVATE</div><h2>Gioca con un amico</h2><p>Crea una stanza e condividi il codice oppure inserisci quello ricevuto.</p><button class="button button-primary full-button" id="online-create-room">Crea una stanza</button><div class="join-row"><input id="online-room-code" type="text" maxlength="8" placeholder="CODICE STANZA"><button class="button button-dark" id="online-join-room">Entra</button></div><div id="room-feedback" class="feedback" aria-live="polite"></div></article>
+        </div>
+        <section id="online-match-display" class="online-match-display" hidden></section>
+        <div class="setup-callout"><strong>Per attivare il multiplayer:</strong> configura un progetto Supabase, pubblica il backend necessario e inserisci URL e chiave pubblica in <code>config.js</code>. Il solo GitHub Pages pubblica la parte statica e non attiva le partite online. La chiave <code>service_role</code> resta esclusivamente nei Secrets server-side.</div>
+      </section>
+
+      <footer class="page-footer"><span>SAINTS OF SANT’ANNA</span><span>PROGETTO APERTO · VERSIONE IN SVILUPPO</span></footer>
+    </main>
+  </div>
+
+  <dialog id="action-review-dialog" class="card-dialog action-review-dialog">
+    <button class="dialog-close" id="action-review-close" aria-label="Chiudi">×</button>
+    <div class="dialog-kicker" id="action-review-kicker">AZIONE</div>
+    <h2 class="dialog-title" id="action-review-title">Conferma azione</h2>
+    <p id="action-review-description" class="muted-note"></p>
+    <div id="action-review-values" class="review-values"></div>
+    <div id="action-review-effect" class="review-effect"></div>
+    <div class="dialog-actions"><button type="button" class="button button-light" id="action-review-cancel">Annulla</button><button type="button" class="button button-primary" id="action-review-confirm">Conferma azione</button></div>
+  </dialog>
+  <dialog id="showdown-review-dialog" class="card-dialog showdown-review-dialog">
+    <button class="dialog-close" id="showdown-review-close" aria-label="Chiudi">×</button>
+    <div class="dialog-kicker">PASSAGGIO ALLO SHOWDOWN</div>
+    <h2 class="dialog-title">Confermi il confronto?</h2>
+    <p id="showdown-review-copy" class="muted-note">Controlla i valori prima di procedere.</p>
+    <div id="showdown-review-values" class="showdown-preview-values"></div>
+    <div class="dialog-actions"><button type="button" class="button button-light" id="showdown-review-cancel">Torna alle azioni</button><button type="button" class="button button-primary" id="showdown-review-confirm">Conferma Showdown</button></div>
+  </dialog>
+  <dialog id="ability-dialog" class="card-dialog ability-dialog">
+    <button class="dialog-close" id="ability-dialog-close" aria-label="Chiudi">×</button>
+    <div class="dialog-kicker" id="ability-dialog-kicker">ABILITÀ</div>
+    <h2 class="dialog-title" id="ability-dialog-title">Attiva abilità</h2>
+    <p id="ability-dialog-description" class="muted-note"></p>
+    <div id="ability-value-preview" class="review-context"></div>
+    <form id="ability-form"><div id="ability-form-controls"></div><div class="dialog-actions"><button type="button" class="button button-light" id="ability-cancel">Annulla</button><button type="submit" class="button button-primary">Conferma attivazione</button></div></form>
+  </dialog>
+  <dialog id="card-dialog" class="card-dialog"><button class="dialog-close" id="dialog-close" aria-label="Chiudi">×</button><div id="dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app-v0.1.7.js"></script>
+</body>
+</html>
